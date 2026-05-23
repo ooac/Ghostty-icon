@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ghostty 图标切换</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="masthead" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Ghostty macOS Icon</p>
+          <h1 id="page-title">图标切换器</h1>
+        </div>
+        <div class="status-panel">
+          <span class="status-label">当前</span>
+          <strong id="currentIcon">读取中</strong>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="工具栏">
+        <button class="tool-button" id="refreshButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 12a8 8 0 0 1-13.66 5.66M4 12A8 8 0 0 1 17.66 6.34"></path>
+            <path d="M16 6h2.8V3.2"></path>
+            <path d="M8 18H5.2v2.8"></path>
+          </svg>
+          刷新
+        </button>
+        <button class="tool-button" id="openConfigButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 3h7v7"></path>
+            <path d="M10 14 21 3"></path>
+            <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path>
+          </svg>
+          定位配置
+        </button>
+        <p class="config-path" id="configPath"></p>
+      </section>
+
+      <section class="icon-grid" id="iconGrid" aria-live="polite"></section>
+
+      <aside class="notice" id="notice" role="status">
+        选择一个图标写入配置；完全退出并重新打开 Ghostty 后可见。
+      </aside>
+    </main>
+
+    <template id="iconCardTemplate">
+      <article class="icon-card">
+        <div class="preview-frame">
+          <img alt="" loading="lazy">
+        </div>
+        <div class="card-footer">
+          <div>
+            <h2></h2>
+            <code></code>
+          </div>
+          <button class="apply-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m5 12 4 4L19 6"></path>
+            </svg>
+            <span>应用</span>
+          </button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

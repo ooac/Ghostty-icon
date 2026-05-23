@@ -1,0 +1,13 @@
+{
+  "name": "ghostty-icon-switcher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ghostty macOS 图标切换工具",
+  "scripts": {
+    "start": "node server.js",
+    "export-icons": "clang -framework AppKit scripts/export-icons.m -o /tmp/ghostty-export-icons && /tmp/ghostty-export-icons public/assets"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
